@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>苗族蜡染 - 千年非遗 指尖传承</title>
+    <style>
+        /* 全局样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", sans-serif;
+        }
+
+        :root {
+            --primary: #1a5f7a; /* 苗族蓝 */
+            --secondary: #f8f9fa; /* 米白 */
+            --accent: #c73e1d; /* 苗族红 */
+            --dark: #2d3047;
+            --light: #f8f9fa;
+            --correct: #28a745;
+            --wrong: #dc3545;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--secondary);
+        }
+
+        /* 导航栏 */
+        nav {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* 通用容器 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 5%;
+        }
+
+        /* 标题样式 */
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary);
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent);
+        }
+
+        /* 英雄区 */
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(26, 95, 122, 0.7), rgba(26, 95, 122, 0.7)), 
+                        url('https://images.unsplash.com/photo-1598257006626-46e315318e50?q=80&w=1935&auto=format&fit=crop') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 0 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background-color: var(--accent);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s, transform 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background-color: #a53017;
+            transform: translateY(-3px);
+        }
+
+        /* 简介部分 */
+        .intro {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .intro-img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .intro-text p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        /* 工艺部分 */
+        .crafts {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .craft-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .step-card {
+            background-color: var(--secondary);
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .step-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-weight: bold;
+        }
+
+        /* 作品展示 */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .gallery-item {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.03);
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .gallery-caption {
+            padding: 1rem;
+            background-color: white;
+            text-align: center;
+        }
+
+        /* 答题模块 */
+        .quiz-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .score-display {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .question-card {
+            background-color: var(--secondary);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .options {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .option {
+            padding: 1rem;
+            background-color: white;
+            border: 2px solid var(--primary);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .option:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .option.correct {
+            background-color: var(--correct);
+            border-color: var(--correct);
+            color: white;
+        }
+
+        .option.wrong {
+            background-color: var(--wrong);
+            border-color: var(--wrong);
+            color: white;
+        }
+
+        .option.disabled {
+            pointer-events: none;
+        }
+
+        .quiz-controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+
+        .result-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .modal-content h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .final-score {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--accent);
+            margin: 1rem 0;
+        }
+
+        /* 页脚 */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .intro {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .quiz-controls {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">苗族蜡染</div>
+            <ul class="nav-links">
+                <li><a href="#intro">简介</a></li>
+                <li><a href="#history">历史</a></li>
+                <li><a href="#craft">工艺</a></li>
+                <li><a href="#gallery">作品</a></li>
+                <li><a href="#quiz">答题互动</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 英雄区 -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>苗族蜡染 · 千年非遗</h1>
+            <p>探索东方染缬艺术的瑰宝，感受指尖上的苗族智慧与文化传承</p>
+            <a href="#quiz" class="btn">开始答题挑战</a>
+        </div>
+    </section>
+
+    <!-- 简介部分 -->
+    <section id="intro" class="container">
+        <h2 class="section-title">苗族蜡染简介</h2>
+        <div class="intro">
+            <img src=" 工程文件" alt="苗族蜡染" class="intro-img">
+            <div class="intro-text">
+                <p>苗族蜡染，古称"蜡缬"，是苗族民间传统印染工艺，也是国家级非物质文化遗产之一。主要流传于贵州黔东南、黔南等苗族聚居区。</p>
+                <p>苗族蜡染以蓝白二色为主调，兼用彩色点染，图案多取材于自然万物，如花鸟鱼虫、几何纹样、神话传说等，具有鲜明的民族特色和艺术价值。</p>
+                <p>蜡染不仅是苗族人民日常生活的实用品，更是承载民族文化、历史记忆和审美情趣的艺术载体，每一件蜡染作品都蕴含着苗族人民的智慧和情感。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 历史部分 -->
+    <section id="history" class="container" style="background-color: white; border-radius: 10px; padding: 3rem;">
+        <h2 class="section-title">苗族蜡染的历史</h2>
+        <div style="max-width: 900px; margin: 0 auto;">
+            <p style="font-size: 1.1rem; margin-bottom: 1.5rem;">苗族蜡染的历史可以追溯到秦汉时期，距今已有两千多年的历史。唐代是蜡染艺术的鼎盛时期，不仅在民间广泛流传，还成为宫廷贡品。</p>
+            <p style="font-size: 1.1rem; margin-bottom: 1.5rem;">明清时期，苗族蜡染工艺日趋成熟，形成了独特的民族风格。近代以来，虽然受到现代印染技术的冲击，但苗族蜡染依然保持着强大的生命力，成为苗族文化的重要标识。</p>
+            <p style="font-size: 1.1rem;">如今，苗族蜡染已走出大山，走向世界，成为中国传统文化对外交流的重要名片，也为当地苗族群众带来了增收致富的新途径。</p>
+        </div>
+    </section>
+
+    <!-- 工艺部分 -->
+    <section id="craft" class="container">
+        <h2 class="section-title">蜡染制作工艺</h2>
+        <div class="crafts">
+            <div class="craft-steps">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>选布备料</h3>
+                    <p>选用纯棉白布，经过清洗、晾晒、平整等处理，准备蜂蜡、铜刀、蓝靛染料等工具材料。</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>熔蜡绘纹</h3>
+                    <p>将蜂蜡加热熔化，用特制的铜蜡刀蘸取蜡液，在白布上绘制各种图案纹样。</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>浸染固色</h3>
+                    <p>将绘好蜡纹的布放入蓝靛染液中浸染，根据需要的颜色深浅决定浸染次数。</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h3>脱蜡清洗</h3>
+                    <p>将染好的布煮沸，使蜡层融化脱落，露出蓝底白花的图案，再经过清洗、晾晒完成制作。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 作品展示 -->
+    <section id="gallery" class="container" style="background-color: white; border-radius: 10px; padding: 3rem;">
+        <h2 class="section-title">精美蜡染作品</h2>
+        <div class="gallery">
+            <div class="gallery-item">
+                <img src="页面素材/作品1" alt="蜡染作品1" class="gallery-img">
+                <div class="gallery-caption">苗族蜡染纹饰布包</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1596464716630-299777960786?q=80&w=1935&auto=format&fit=crop" alt="蜡染作品2" class="gallery-img">
+                <div class="gallery-caption">苗蜡染蓝白纹绽花</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1519305425952-5a8632936851?q=80&w=1887&auto=format&fit=crop" alt="蜡染作品3" class="gallery-img">
+                <div class="gallery-caption">苗蜡染蓝白纹绣包</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 答题互动 -->
+    <section id="quiz" class="container">
+        <h2 class="section-title">蜡染知识答题挑战</h2>
+        <div class="quiz-section">
+            <div class="quiz-container">
+                <div class="quiz-header">
+                    <div class="question-count">题目 <span id="current-question">1</span>/<span id="total-questions">5</span></div>
+                    <div class="score-display">得分: <span id="score">0</span></div>
+                </div>
+                
+                <div class="question-card">
+                    <div class="question-text" id="question-text">加载题目中...</div>
+                    <div class="options" id="options-container">
+                        <!-- 选项将通过JS动态生成 -->
+                    </div>
+                </div>
+                
+                <div class="quiz-controls">
+                    <button class="btn" id="prev-btn" disabled>上一题</button>
+                    <button class="btn" id="next-btn">下一题</button>
+                    <button class="btn" id="reset-btn">重新答题</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 答题结果弹窗 -->
+    <div class="result-modal" id="result-modal">
+        <div class="modal-content">
+            <h3>答题完成！</h3>
+            <p>你的最终得分是:</p>
+            <div class="final-score" id="final-score">0</div>
+            <p id="result-text"></p>
+            <button class="btn" id="close-modal">关闭</button>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <p>© 2025 苗族蜡染文化传承网 | 保护非遗 · 传承文化</p>
+        </div>
+    </footer>
+
+    <script>
+        // 答题数据
+        const quizQuestions = [
+            {
+                question: "苗族蜡染被列入国家级非物质文化遗产名录的时间是？",
+                options: [
+                    "2006年",
+                    "2008年",
+                    "2010年",
+                    "2012年"
+                ],
+                answer: 0
+            },
+            {
+                question: "苗族蜡染最具代表性的主色调是？",
+                options: [
+                    "红黑",
+                    "蓝白",
+                    "黄绿",
+                    "紫粉"
+                ],
+                answer: 1
+            },
+            {
+                question: "苗族蜡染绘制图案使用的主要工具是？",
+                options: [
+                    "毛笔",
+                    "铜蜡刀",
+                    "竹签",
+                    "印章"
+                ],
+                answer: 1
+            },
+            {
+                question: "以下哪个不是苗族蜡染的主要制作步骤？",
+                options: [
+                    "熔蜡绘纹",
+                    "浸染固色",
+                    "刺绣装饰",
+                    "脱蜡清洗"
+                ],
+                answer: 2
+            },
+            {
+                question: "苗族蜡染主要流传于我国哪个省份？",
+                options: [
+                    "云南省",
+                    "四川省",
+                    "贵州省",
+                    "湖南省"
+                ],
+                answer: 2
+            }
+        ];
+
+        // DOM元素
+        const currentQuestionEl = document.getElementById('current-question');
+        const totalQuestionsEl = document.getElementById('total-questions');
+        const questionTextEl = document.getElementById('question-text');
+        const optionsContainerEl = document.getElementById('options-container');
+        const scoreEl = document.getElementById('score');
+        const finalScoreEl = document.getElementById('final-score');
+        const resultTextEl = document.getElementById('result-text');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const resetBtn = document.getElementById('reset-btn');
+        const resultModal = document.getElementById('result-modal');
+        const closeModal = document.getElementById('close-modal');
+
+        // 答题状态
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let answeredQuestions = Array(quizQuestions.length).fill(false);
+        let selectedAnswers = Array(quizQuestions.length).fill(null);
+
+        // 初始化
+        function initQuiz() {
+            totalQuestionsEl.textContent = quizQuestions.length;
+            renderQuestion();
+        }
+
+        // 渲染题目
+        function renderQuestion() {
+            const question = quizQuestions[currentQuestionIndex];
+            currentQuestionEl.textContent = currentQuestionIndex + 1;
+            questionTextEl.textContent = question.question;
+            
+            // 清空选项容器
+            optionsContainerEl.innerHTML = '';
+            
+            // 创建选项
+            question.options.forEach((option, index) => {
+                const optionEl = document.createElement('div');
+                optionEl.className = 'option';
+                if (answeredQuestions[currentQuestionIndex]) {
+                    optionEl.classList.add('disabled');
+                    if (index === question.answer) {
+                        optionEl.classList.add('correct');
+                    } else if (index === selectedAnswers[currentQuestionIndex] && index !== question.answer) {
+                        optionEl.classList.add('wrong');
+                    }
+                }
+                optionEl.textContent = option;
+                optionEl.addEventListener('click', () => selectAnswer(index));
+                optionsContainerEl.appendChild(optionEl);
+            });
+            
+            // 更新按钮状态
+            prevBtn.disabled = currentQuestionIndex === 0;
+            nextBtn.textContent = currentQuestionIndex === quizQuestions.length - 1 ? '提交答题' : '下一题';
+        }
+
+        // 选择答案
+        function selectAnswer(selectedIndex) {
+            // 如果已经答过题，不允许重复选择
+            if (answeredQuestions[currentQuestionIndex]) return;
+            
+            const question = quizQuestions[currentQuestionIndex];
+            const options = document.querySelectorAll('.option');
+            
+            // 标记已回答
+            answeredQuestions[currentQuestionIndex] = true;
+            selectedAnswers[currentQuestionIndex] = selectedIndex;
+            
+            // 标记正确/错误答案
+            options.forEach((option, index) => {
+                option.classList.add('disabled');
+                if (index === question.answer) {
+                    option.classList.add('correct');
+                } else if (index === selectedIndex && index !== question.answer) {
+                    option.classList.add('wrong');
+                }
+            });
+            
+            // 更新得分
+            if (selectedIndex === question.answer) {
+                score += 20;
+                scoreEl.textContent = score;
+            }
+        }
+
+        // 下一题
+        function nextQuestion() {
+            // 如果当前题未回答，提示用户
+            if (!answeredQuestions[currentQuestionIndex] && currentQuestionIndex !== quizQuestions.length - 1) {
+                alert('请先选择一个答案！');
+                return;
+            }
+            
+            // 如果是最后一题，显示结果
+            if (currentQuestionIndex === quizQuestions.length - 1) {
+                showResult();
+                return;
+            }
+            
+            // 切换到下一题
+            currentQuestionIndex++;
+            renderQuestion();
+        }
+
+        // 上一题
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                renderQuestion();
+            }
+        }
+
+        // 重置答题
+        function resetQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            answeredQuestions = Array(quizQuestions.length).fill(false);
+            selectedAnswers = Array(quizQuestions.length).fill(null);
+            scoreEl.textContent = 0;
+            renderQuestion();
+        }
+
+        // 显示答题结果
+        function showResult() {
+            finalScoreEl.textContent = score;
+            
+            // 根据得分显示不同评语
+            if (score === 100) {
+                resultTextEl.textContent = '太棒了！你对苗族蜡染的了解非常深入！';
+                resultTextEl.style.color = #00FF00(--correct);
+            } else if (score >= 60) {
+                resultTextEl.textContent = '不错哦！你对苗族蜡染有一定的了解，继续加油！';
+                resultTextEl.style.color = #FFA500(--primary);
+            } else {
+                resultTextEl.textContent = '还需要继续学习哦！了解更多苗族蜡染文化，再来挑战吧！';
+                resultTextEl.style.color =  #f44336(--accent);
+            }
+            
+            // 显示弹窗
+            resultModal.style.display = 'flex';
+        }
+
+        // 关闭结果弹窗
+        function closeResultModal() {
+            resultModal.style.display = 'none';
+            resetQuiz();
+        }
+
+        // 事件监听
+        nextBtn.addEventListener('click', nextQuestion);
+        prevBtn.addEventListener('click', prevQuestion);
+        resetBtn.addEventListener('click', resetQuiz);
+        closeModal.addEventListener('click', closeResultModal);
+
+        // 初始化答题
+        window.addEventListener('DOMContentLoaded', initQuiz);
+    </script>
+</body>
+</html>
